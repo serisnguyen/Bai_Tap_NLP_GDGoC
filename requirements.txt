@@ -1,0 +1,10 @@
+# Suggested environment: Python 3.11; not a validated lockfile.
+jupyterlab
+nltk
+underthesea
+datasets==2.14.6
+pandas
+numpy<2
+scikit-learn
+pyarrow>=12,<15
+fsspec<2023.10

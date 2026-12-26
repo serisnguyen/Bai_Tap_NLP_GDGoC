@@ -13,13 +13,13 @@ Both notebooks retain their original contents and stored outputs. Only paths and
 
 ## Run locally
 
-A Python 3.11 virtual environment is recommended for the legacy dependencies used in the coursework. Install dependencies and prepare the NLTK tokenizers:
+Tested on Python 3.11.18 (Windows). Create a virtual environment and install the tested package versions from `requirements-lock.txt`. The shorter `requirements.txt` lists the main dependencies.
 
 ```bash
 python -m venv .venv
 # Windows PowerShell: .\.venv\Scripts\Activate.ps1
 # macOS / Linux: source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-lock.txt
 python -m nltk.downloader punkt punkt_tab
 jupyter lab
 ```
@@ -38,6 +38,17 @@ This is a coursework split, not the official benchmark protocol. Results should 
 python scripts/check_notebooks.py
 ```
 
-The check validates notebook JSON, expected code/markdown cells and Python syntax (excluding the original install commands). It does not execute cells or verify model performance. The project has not yet been reproduced from a clean dependency environment in this review. The requirements file retains the original Datasets version and compatible-range suggestions, not a validated lockfile.
+The check validates notebook JSON, expected code/markdown cells and Python syntax (excluding the original install commands). It does not execute cells or verify model performance. Both notebooks were executed successfully in a newly created Python 3.11.18 environment on Windows, using the tested lock file. Only inline `!pip install` commands were skipped because dependencies were already installed. Notebook files and stored original outputs remain unchanged. See [reproduction results](docs/reproduction.md).
+
+To reproduce all code cells without editing the original notebooks:
+
+```powershell
+# A short cache path avoids legacy Windows path-length issues with Datasets 2.14.6.
+$env:HF_HOME = "C:\workspace\gh-nlp-cache"
+$env:HF_DATASETS_CACHE = "C:\workspace\gh-nlp-cache\ds"
+python scripts/run_notebooks.py
+```
+
+Use your own short writable directory if needed; executed copies are saved to `qa-output/` and excluded from Git.
 
 Methods are introductory baselines; no production or state-of-the-art claim is made.
